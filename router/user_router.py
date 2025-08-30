@@ -118,7 +118,7 @@ async def auth_callback(request: Request, session: Session = Depends(get_session
     if not code:
         raise HTTPException(status_code=400, detail="Authorization code not found")
 
-    # exchange code -> token
+    # decode
     data = {
         "code": code,
         "client_id": GOOGLE_CLIENT_ID,
@@ -139,17 +139,12 @@ async def auth_callback(request: Request, session: Session = Depends(get_session
         userinfo_response = await client.get(GOOGLE_USERINFO_ENDPOINT, headers=headers)
         userinfo = userinfo_response.json()
 
-        # 🔹 lưu / lấy user từ Postgres
         user = get_or_create_user(session, userinfo)
-
-        # 🔹 tạo JWT từ user.id (hoặc user.google_id)
         jwt_token = create_jwt_token({
             "sub": str(user.id),   
             "email": user.email,
             "provider": user.provider
         })
-
-        # 🔹 trả về JWT cho client
         return {
             "access_token": jwt_token,
             "token_type": "bearer",
