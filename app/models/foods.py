@@ -1,15 +1,20 @@
-from typing import Annotated, Tuple
-from fastapi import Depends, FastAPI, HTTPException, Query, UploadFile
+from datetime import datetime
+from typing import TYPE_CHECKING, Annotated, Optional
+import enum
+from fastapi import Depends, FastAPI, HTTPException, Query
 from pydantic import BaseModel
-from sqlmodel import Field, Session, SQLModel,Optional
+from sqlalchemy import JSON
+from sqlmodel import Column, Field, Relationship, SQLModel
 
-class region(BaseModel):
-     label: str
-     coords: Tuple[int, int, int, int]  # (x1, y1, x2, y2)
+
+
+if TYPE_CHECKING:
+    from app.models.foods import Food
 
 class Food(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
-    image_data: bytes = Field(nullable=False)
+    user_id: int | None = Field(default=None, foreign_key="users.id")
+    image_url: Optional[str] = Field(default=None, nullable=True)
     name: str = Field(index=True)
     kcal: float = Field(default=0.0, index=True)
     burn: int = Field(default=0, index=True)
@@ -19,4 +24,6 @@ class Food(SQLModel, table=True):
     fats: float = Field(default=0.0, index=True)
     fiber: float = Field(default=0.0, index=True)
     sugar: float = Field(default=0.0, index=True)
-    regions: list[region] = Field(default_factory=list)
+    regions: dict | None = Field(sa_column=Column(JSON), default=None)
+    created_at: datetime | None = Field(default=None, nullable= True) # type: ignore
+    user: "Users" = Relationship(back_populates="foods")

@@ -11,7 +11,7 @@ DB_PASSWORD = quote_plus(os.getenv("DB_PASSWORD"))  # encode password
 DB_NAME = os.getenv("DB_NAME")
 
 class Settings:
-    PROJECT_NAME: str = "Hero API"
+    PROJECT_NAME: str = "nutriAPP"
     DATABASE_URL = f"postgresql+psycopg2://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
 
 settings = Settings()

@@ -1,8 +1,8 @@
-from typing import Annotated
+from typing import Annotated, Optional
 import enum
 from fastapi import Depends, FastAPI, HTTPException, Query
 from pydantic import BaseModel
-from sqlmodel import Field, Session, SQLModel,Optional
+from sqlmodel import Field, Session, SQLModel
 
 #Food response DTO
 
