@@ -1,3 +1,4 @@
+import datetime
 from typing import Annotated, Optional
 import enum
 from fastapi import Depends, FastAPI, HTTPException, Query
@@ -7,7 +8,6 @@ from sqlmodel import Field, Session, SQLModel
 #Food response DTO
 
 class FoodResponse(BaseModel):
-    image_data: bytes 
     name: str 
     kcal: float 
     burn: int 
@@ -17,3 +17,7 @@ class FoodResponse(BaseModel):
     fats: float 
     fiber: float
     sugar: float
+    regions: dict
+    created_at: datetime 
+
+

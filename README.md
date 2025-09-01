@@ -1,9 +1,27 @@
-# File Tree: nutri-app-be
 
-Generated on: 8/31/2025, 12:25:32 AM
-Root path: 
+# 🚀 NutriAPP
 
+## 📌 Introduce
+Backend API for Nutri App – supports food management, calorie tracking, AI
+
+## 📥 Setting up
+Create a virtual environment
+```bash
+python -m venv venv
 ```
+Install dependencies
+```bash
+pip install -r requirements.txt
+```
+## How To Run
+To run the application, use the following command:
+```bash
+python -m uvicorn main:app --reload
+```
+The API will be available at http://127.0.0.1:8000.
+
+
+```bash
 ├── 📁 .git/ 🚫 (auto-hidden)
 ├── 📁 DTO/
 │   ├── 📁 requests/

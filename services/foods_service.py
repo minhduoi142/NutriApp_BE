@@ -25,9 +25,10 @@ def create_food(user_id: int, food: Food, session: Session):
 
 def read_food(user_id: int, food_id: int, session: Session):
     food = session.exec(select(Food).where(Food.id == food_id, Food.user_id == user_id)).first()
+    foodResponse = FoodResponse.from_orm(food)
     if not food:
         raise HTTPException(status_code=404, detail="Food not found")
-    return food
+    return foodResponse
 
 def read_all(user_id : int,
              offset : int = 0,
