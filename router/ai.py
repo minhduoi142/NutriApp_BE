@@ -48,7 +48,7 @@ class ChatResponse(BaseModel):
 async def chat(
     prompt: str = Form(...),
     image: UploadFile = File(...),
-     current_user: dict = Depends(get_current_user),
+    current_user: dict = Depends(get_current_user),
     session: Session = Depends(get_session)
 ):
     apply_rate_limit(int(current_user["id"]), session)

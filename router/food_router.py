@@ -24,7 +24,6 @@ def read_food_endpoint(
     user_id = current_user["id"]  # truy cập ID từ đối tượng người dùng
     return read_food(user_id, food_id, session)
 #upload food image
-
 #delete 1 food in history
 @router.delete("/{food_id}", status_code=status.HTTP_204_NO_CONTENT) 
 def delete_food( food_id: int,user : dict = Depends(get_current_user), session: Session = Depends(get_session)):
