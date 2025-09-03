@@ -1,5 +1,5 @@
 
-# 🚀 NutriAPP
+# 🚀 NutriApp
 
 ## 📌 Introduce
 Backend API for Nutri App – supports food management, calorie tracking, AI
