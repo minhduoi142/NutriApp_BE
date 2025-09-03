@@ -23,7 +23,6 @@ from sqlmodel import Session, select
 from jose import JWTError
 from pydantic import BaseModel
 from core.database import get_session
-from core import users
 from services.oauth import create_jwt_token, get_or_create_user
 
 # ============================================================
@@ -58,8 +57,7 @@ GOOGLE_TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token"
 GOOGLE_USERINFO_ENDPOINT = "https://www.googleapis.com/oauth2/v2/userinfo"
 APPLE_TOKEN_ENDPOINT = "https://appleid.apple.com/auth/token"
 
-if not all([GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI,
-            APPLE_CLIENT_ID, APPLE_CLIENT_SECRET, APPLE_REDIRECT_URI]):
+if not all([GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REDIRECT_URI]):
     raise RuntimeError("Missing required OAuth environment variables")
 
 
@@ -110,7 +108,7 @@ def google_login():
     url = "https://accounts.google.com/o/oauth2/auth?" + "&".join([f"{k}={v}" for k, v in query_params.items()])
     return RedirectResponse(url)
 
-
+# Google OAuth2 callback
 @router.get("/auth/google/callback")
 async def google_callback(request: Request, session: Session = Depends(get_session)):
     """
@@ -153,6 +151,7 @@ async def google_callback(request: Request, session: Session = Depends(get_sessi
 # Apple Login Flow
 # ============================================================
 
+# Mock Apple login flow for testing purposes.
 @router.get("/apple/login/mock")
 def apple_login_mock():
     """
@@ -169,7 +168,6 @@ def apple_login_mock():
                                               "provider": "apple"}),
              "token_type": "bearer",
              "user": userinfo}
-
 
 
 @router.get("/apple/login")

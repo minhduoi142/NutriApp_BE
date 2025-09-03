@@ -18,7 +18,7 @@ class AIPlatform(ABC):
         pass
 
 
-
+# Gemini
 class Gemini(AIPlatform):
     def __init__(self, api_key: str, system_prompt: str = None):
         self.api_key = api_key
