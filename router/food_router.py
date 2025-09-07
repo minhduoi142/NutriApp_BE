@@ -33,7 +33,7 @@ from fastapi import FastAPI, UploadFile, File, Depends, HTTPException
 import shutil, os
 from DTO.requests.food_request import FoodRequest
 from app.models.foods import Food
-from services.foods_service import read_all, read_food
+from services.foods import read_all, read_food
 from services.oauth import get_current_user
 router = APIRouter(prefix="/foods")
 @router.get("/all", status_code=status.HTTP_200_OK)

@@ -3,6 +3,8 @@
 
 ## 📌 Introduce
 Backend API for Nutri App – supports food management, calorie tracking, AI
+EXAMPLE VALUE IN API_EXAMPLE.md
+--
 ## 🛠 Requirements
 - Python 3.13+
 - PostgreSQL 17.4 (or compatible version)
